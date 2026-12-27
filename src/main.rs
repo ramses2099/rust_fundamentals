@@ -1,7 +1,10 @@
+// use crate::closures::test_closure;
+
+pub mod closures;
+pub mod matchexp;
+
 fn main() {
-    let mut height = 190;
-    height = height - 20; //shadowing
-    print!("height: {}", height);
+    //closures::test_closure();
+    matchexp::test_match_int();
 }
 
-//TODO: Demo conditonal loop
