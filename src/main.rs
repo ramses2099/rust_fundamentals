@@ -5,7 +5,9 @@
 // pub mod matchexp;
 // pub mod structs;
 // pub mod traits;
-pub mod timescrates;
+// pub mod timescrates;
+// pub mod threadsstd;
+pub mod scopethreads;
 
 fn main() {
     //closures::test_closure();
@@ -13,5 +15,8 @@ fn main() {
     // structs::test_create_person();
     // traits::test_traits();
     // iters::iter_test();
-    timescrates::test_times_crate();
+    // timescrates::test_times_crate();
+    // threadsstd::test_treadstd();
+    // threadsstd::spawn_thread();
+    scopethreads::test_scope_thread();
 }
