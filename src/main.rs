@@ -7,7 +7,8 @@
 // pub mod traits;
 // pub mod timescrates;
 // pub mod threadsstd;
-pub mod scopethreads;
+// pub mod scopethreads;
+pub mod mymutex;
 
 fn main() {
     //closures::test_closure();
@@ -18,5 +19,6 @@ fn main() {
     // timescrates::test_times_crate();
     // threadsstd::test_treadstd();
     // threadsstd::spawn_thread();
-    scopethreads::test_scope_thread();
+    // scopethreads::test_scope_thread();
+    mymutex::test_mutex();
 }
