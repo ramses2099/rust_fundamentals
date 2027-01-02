@@ -8,7 +8,8 @@
 // pub mod timescrates;
 // pub mod threadsstd;
 // pub mod scopethreads;
-pub mod mymutex;
+// pub mod mymutex;
+pub mod errorhandler;
 
 fn main() {
     //closures::test_closure();
@@ -20,5 +21,16 @@ fn main() {
     // threadsstd::test_treadstd();
     // threadsstd::spawn_thread();
     // scopethreads::test_scope_thread();
-    mymutex::test_mutex();
+    // mymutex::test_mutex();
+    match errorhandler::run(String::from("")) {
+        Ok(_) => {
+            println!("Success")
+        }
+        Err(e) if e.is_recoverable() => {
+            println!("Got a recoverable error, please try later")
+        }
+        Err(e) => {
+            eprintln!("Failed... {}", e)
+        }
+    }
 }
