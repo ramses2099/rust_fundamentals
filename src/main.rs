@@ -22,15 +22,20 @@ fn main() {
     // threadsstd::spawn_thread();
     // scopethreads::test_scope_thread();
     // mymutex::test_mutex();
-    match errorhandler::run(String::from("")) {
-        Ok(_) => {
-            println!("Success")
-        }
-        Err(e) if e.is_recoverable() => {
-            println!("Got a recoverable error, please try later")
-        }
-        Err(e) => {
-            eprintln!("Failed... {}", e)
-        }
-    }
+    
+    // thiserror
+    // match errorhandler::run(String::from("")) {
+    //     Ok(_) => {
+    //         println!("Success")
+    //     }
+    //     Err(e) if e.is_recoverable() => {
+    //         println!("Got a recoverable error, please try later")
+    //     }
+    //     Err(e) => {
+    //         eprintln!("Failed... {}", e)
+    //     }
+    // }
+    //anyhow
+    errorhandler::from_file("/path/a").unwrap();
+
 }

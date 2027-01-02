@@ -1,3 +1,6 @@
+use std::fs::read_to_string;
+
+use anyhow::{Context, Error};
 use thiserror::Error;
 
 #[derive(Error, Debug)]
@@ -27,4 +30,11 @@ pub fn run(query: String) -> Result<(), DbError> {
     } else {
         Ok(())
     }
+}
+
+pub fn from_file(path: &str) -> Result<String, Error> {
+    let content = read_to_string(path)
+    .with_context(|| format!("Failed to read file {}", path))?;
+
+    Ok(content)
 }
